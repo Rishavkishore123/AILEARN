@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LrnAi Logo Animation</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050505;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 384px;
+            height: 384px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Replaced CSS aura with SVG-like logic in main app, but for HTML demo we use CSS approximations */
+        .glowing-aura {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.15) 0%, rgba(167, 139, 250, 0) 70%);
+            animation: pulse-swell 4s infinite ease-in-out;
+        }
+
+        .ring-1 {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 1px dashed rgba(167, 139, 250, 0.4);
+            animation: orbit 50s linear infinite, swell 4s infinite ease-in-out;
+        }
+
+        .ring-2 {
+            position: absolute;
+            width: 384px;
+            height: 384px;
+            border-radius: 50%;
+            border: 1px dashed rgba(45, 212, 191, 0.3);
+            animation: orbit-reverse 60s linear infinite, swell 4s infinite ease-in-out;
+        }
+
+        #logo {
+            position: relative;
+            z-index: 10;
+            width: 224px;
+            height: 224px;
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation-name: drift;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes pulse-swell {
+            0%, 100% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes swell {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+        /* Combined rotation with swell for CSS simplification */
+        
+        @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes orbit-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        @keyframes rotate-outer { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotate-inner { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        @keyframes core-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.85; }
+        }
+
+        @keyframes drift {
+          from { transform: translate3d(var(--start-x), var(--start-y), 0) scale(var(--start-scale)); opacity: var(--opacity); }
+          to { transform: translate3d(var(--end-x), var(--end-y), 0) scale(var(--end-scale)); opacity: 0; }
+        }
+
+        #logo-outer-petals { animation: rotate-outer 20s linear infinite; transform-origin: 50% 50%; }
+        #logo-inner-petals { animation: rotate-inner 15s linear infinite; transform-origin: 50% 50%; }
+        #logo-core { animation: core-pulse 3s infinite ease-in-out; transform-origin: 50% 50%; }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes" id="floating-shapes-container"></div>
+
+    <div class="logo-container">
+        <div class="glowing-aura"></div>
+        <div class="ring-1"></div>
+        <div class="ring-2"></div>
+
+        <svg id="logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="refinedGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#2DD4BF" />
+                    <stop offset="100%" stopColor="#A78BFA" />
+                </linearGradient>
+                <filter id="logoGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur" />
+                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <filter id="coreGlow" x="-50%" y="-50%" width="200%" height="200%">
+                     <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#2DD4BF" floodOpacity="0.6" />
+                </filter>
+            </defs>
+            
+            <g filter="url(#logoGlow)">
+                <g id="logo-outer-petals">
+                    <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(0 50 50)" fill="url(#refinedGradient)" opacity="0.9" />
+                    <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(72 50 50)" fill="url(#refinedGradient)" opacity="0.9" />
+                    <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(144 50 50)" fill="url(#refinedGradient)" opacity="0.9" />
+                    <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(216 50 50)" fill="url(#refinedGradient)" opacity="0.9" />
+                    <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(288 50 50)" fill="url(#refinedGradient)" opacity="0.9" />
+                </g>
+                <g id="logo-inner-petals">
+                    <path d="M50 18 C 60 30, 65 40, 50 50 C 35 40, 40 30, 50 18 Z" transform="rotate(36 50 50)" fill="url(#refinedGradient)" opacity="0.6" />
+                    <path d="M50 18 C 60 30, 65 40, 50 50 C 35 40, 40 30, 50 18 Z" transform="rotate(108 50 50)" fill="url(#refinedGradient)" opacity="0.6" />
+                    <path d="M50 18 C 60 30, 65 40, 50 50 C 35 40, 40 30, 50 18 Z" transform="rotate(180 50 50)" fill="url(#refinedGradient)" opacity="0.6" />
+                    <path d="M50 18 C 60 30, 65 40, 50 50 C 35 40, 40 30, 50 18 Z" transform="rotate(252 50 50)" fill="url(#refinedGradient)" opacity="0.6" />
+                    <path d="M50 18 C 60 30, 65 40, 50 50 C 35 40, 40 30, 50 18 Z" transform="rotate(324 50 50)" fill="url(#refinedGradient)" opacity="0.6" />
+                </g>
+            </g>
+
+            <path id="logo-core" d="M50 43 L56.06 46.5 L56.06 53.5 L50 57 L43.94 53.5 L43.94 46.5 Z" fill="#E0F2FE" filter="url(#coreGlow)" />
+        </svg>
+    </div>
+
+    <script>
+        const container = document.getElementById('floating-shapes-container');
+        const PARTICLE_COUNT = 20;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const layer = Math.random();
+            let size, duration, opacity, blur, color, shadowColor, startScale, endScale;
+            if (layer < 0.33) { 
+                size = Math.random() * 1.5 + 0.5; duration = Math.random() * 30 + 30; opacity = Math.random() * 0.2 + 0.1; blur = '1.5px'; startScale = 0.5; endScale = startScale * (Math.random() * 0.3 + 0.7);
+            } else if (layer < 0.66) { 
+                size = Math.random() * 2 + 1.5; duration = Math.random() * 20 + 20; opacity = Math.random() * 0.3 + 0.3; blur = '1px'; startScale = 1.0; endScale = startScale * (Math.random() * 0.5 + 0.75);
+            } else { 
+                size = Math.random() * 3 + 2; duration = Math.random() * 15 + 15; opacity = Math.random() * 0.4 + 0.4; blur = '0.5px'; startScale = 1.5; endScale = startScale * (Math.random() * 0.5 + 1.0);
+            }
+            const isTeal = Math.random() > 0.4;
+            color = isTeal ? '#2DD4BF' : '#8B5CF6'; 
+            shadowColor = isTeal ? 'rgba(45, 212, 191, 0.5)' : 'rgba(139, 92, 246, 0.4)';
+            particle.style.width = `${size}px`; particle.style.height = `${size}px`; particle.style.backgroundColor = color; particle.style.boxShadow = `0 0 8px ${shadowColor}`; particle.style.filter = `blur(${blur})`;
+            particle.style.animationDuration = `${duration}s`; particle.style.animationDelay = `-${Math.random() * duration}s`;
+            particle.style.setProperty('--start-x', `${Math.random() * 100}vw`); particle.style.setProperty('--start-y', `${Math.random() * 100}vh`);
+            particle.style.setProperty('--end-x', `${Math.random() * 100}vw`); particle.style.setProperty('--end-y', `${Math.random() * 100}vh`);
+            particle.style.setProperty('--opacity', opacity); particle.style.setProperty('--start-scale', startScale); particle.style.setProperty('--end-scale', endScale);
+            container.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // CRITICAL: Allow public access to pre-approved credentials 
+    // so the login page can verify emails before the user is authenticated.
+    match /pre_approved_creds/{document=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Allow full access to users for profile creation/reading
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Allow full access to all other collections for this prototype
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

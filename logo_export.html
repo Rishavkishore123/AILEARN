@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LrnAi Icon Generator</title>
+    <style>
+        body {
+            background-color: #050505;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+            font-family: sans-serif;
+        }
+        #logo-container {
+            width: 512px;
+            height: 512px;
+            background: #0a0f1d; /* Dark background for icon */
+            border-radius: 100px; /* Squircle shape for adaptive icon */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(to right, #2DD4BF, #A78BFA);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <!-- This container will be captured -->
+    <div id="logo-container">
+        <svg width="350" height="350" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#2DD4BF" />
+                    <stop offset="100%" stopColor="#A78BFA" />
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+            
+            <!-- Tech Ring -->
+            <circle cx="50" cy="50" r="45" stroke="url(#g1)" stroke-width="2" stroke-dasharray="10 5" opacity="0.5" />
+            
+            <!-- Petals -->
+            <g filter="url(#glow)">
+                <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" fill="url(#g1)" opacity="0.9" />
+                <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(72 50 50)" fill="url(#g1)" opacity="0.9" />
+                <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(144 50 50)" fill="url(#g1)" opacity="0.9" />
+                <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(216 50 50)" fill="url(#g1)" opacity="0.9" />
+                <path d="M50 8 C 68 25, 70 40, 50 50 C 30 40, 32 25, 50 8 Z" transform="rotate(288 50 50)" fill="url(#g1)" opacity="0.9" />
+            </g>
+
+            <!-- Core -->
+            <path d="M50 43 L56 46.5 L56 53.5 L50 57 L44 53.5 L44 46.5 Z" fill="#fff" />
+        </svg>
+    </div>
+
+    <button onclick="downloadIcon()">Download icon.png</button>
+    <p style="opacity: 0.5; margin-top: 20px; font-size: 14px;">Use this file in Android Studio (res/mipmap)</p>
+
+    <script>
+        function downloadIcon() {
+            const svg = document.querySelector('svg');
+            const data = (new XMLSerializer()).serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            // Create a 512x512 canvas (Standard Icon Size)
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Draw Background
+            ctx.fillStyle = "#0a0f1d";
+            ctx.beginPath();
+            // Draw squircle or circle
+            ctx.arc(256, 256, 256, 0, Math.PI * 2);
+            ctx.fill();
+
+            const img = new Image();
+            const svgBlob = new Blob([data], {type: 'image/svg+xml;charset=utf-8'});
+            const url = URL.createObjectURL(svgBlob);
+
+            img.onload = function () {
+                // Draw SVG centered and scaled
+                ctx.drawImage(img, 56, 56, 400, 400); 
+                URL.revokeObjectURL(url);
+
+                const imgURI = canvas.toDataURL('image/png');
+                
+                const link = document.createElement('a');
+                link.download = 'icon.png';
+                link.href = imgURI;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+            img.src = url;
+        }
+    </script>
+</body>
+</html>

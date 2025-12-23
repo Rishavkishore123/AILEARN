@@ -1,0 +1,9 @@
+
+{
+  "name": "LrnAi",
+  "description": "LrnAi: The Futuristic AI Operating System for Education. Professional, adaptive, and intelligent.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
