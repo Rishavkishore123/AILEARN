@@ -4,6 +4,6 @@ import { authMiddleware } from "../middleware/authmiddleware.js";
 
 const router = express.Router();
 
-router.post("/generate", generateQuizController);
+router.post("/generate",authMiddleware, generateQuizController);
 
 export default router;

@@ -4,6 +4,7 @@ dotenv.config();
 import { connectDB, disconnectDB } from './config/db.js';
 import authRoutes from "./routes/authRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
+import elieRoutes from "./routes/elieRoutes.js";
 import cors from "cors";
 
 
@@ -26,6 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 // api
 app.use("/auth", authRoutes);
 app.use("/api/quiz", quizRoutes);
+app.use("/api/elie", elieRoutes);
 
 
 

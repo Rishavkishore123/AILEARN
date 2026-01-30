@@ -17,4 +17,51 @@ model Student{
   email String @unique
   password String
   createdAt DateTime @default(now())
+
+  elieMemory ElieMemoryProfile?
+  chatMessages ElieChatMessage[]
+}
+
+
+////////////////////
+/// Elie Memory Profile
+////////////////////
+
+model ElieMemoryProfile {
+  id                     String   @id @default(uuid())
+  userId                 String   @unique
+
+  nickname               String?
+  learningStyle          String   @default("Adaptive")
+
+  weakAreas              String[]
+  strongAreas            String[]
+
+  emotionalState         String   @default("Neutral")
+  bondLevel              Int      @default(1)
+
+  keyFacts               String[]
+  lastInteractionSummary String?
+
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  /// Relation
+  student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+
+////////////////////////////
+/// Chat Messages (MISSING PART)
+////////////////////////////
+
+model ElieChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  role      String   // "user" | "elie"
+  message   String
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
