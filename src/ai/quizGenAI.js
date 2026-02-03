@@ -125,10 +125,11 @@ Return ONLY valid JSON.
                 },
                 a: { type: Type.STRING },
                 e: { type: Type.STRING },
+                f: {type:Type.STRING},
                 tag: { type: Type.STRING },
                 d: { type: Type.STRING }
               },
-              required: ["q", "o", "a", "e", "tag", "d"]
+              required: ["q", "o", "a", "e", "f", "tag", "d"]
             }
           }
         },
@@ -150,6 +151,7 @@ Return ONLY valid JSON.
     options: q.o,
     answer: q.a,
     explanation: q.e,
+    formula:q.f,
     tag: q.tag,
     difficulty: q.d,
     diagramDescription: q.dia || null,
