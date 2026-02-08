@@ -23,3 +23,7 @@ export const extractJson = (text) => {
     return null;
   }
 };
+
+// export const bufferToBase64 = (buffer) =>
+//   buffer.toString("base64");
+
