@@ -20,6 +20,10 @@ model Student{
 
   elieMemory ElieMemoryProfile?
   chatMessages ElieChatMessage[]
+   studyPlans    StudyPlan[]
+   missionTests MissionTest[]
+  missionResults MissionTestResult[]
+  
 }
 
 
@@ -64,4 +68,61 @@ model ElieChatMessage {
   createdAt DateTime @default(now())
 
   student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+////////////////////////////
+/// Study Plan
+////////////////////////////
+
+model StudyPlan {
+  id         String   @id @default(uuid())
+  userId     String
+  type       String
+  pace       String
+  planData   Json
+  duration   Int
+  currentDay Int      @default(0)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+////////////////////////////
+/// MissionTest
+////////////////////////////
+
+model MissionTest {
+  id         String   @id @default(uuid())
+  userId     String
+  studyPlanId String?
+  dayNumber  Int
+  questions  Json
+  createdAt  DateTime @default(now())
+
+  student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+////////////////////////////
+/// MissionTestResult
+////////////////////////////
+
+model MissionTestResult {
+  id            String   @id @default(uuid())
+  userId        String
+  missionTestId String
+  score         Float
+  accuracy      Float
+  weakTopics    String[]
+  userAnswers   Json
+  createdAt     DateTime @default(now())
+
+  student Student @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

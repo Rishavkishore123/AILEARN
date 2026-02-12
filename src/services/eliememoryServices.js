@@ -1,4 +1,4 @@
-import { prisma } from "../config/prisma.js";
+import { prisma } from "../config/db.js";
 
 export const getElieMemory = async (userId) => {
   return prisma.elieMemoryProfile.findUnique({
@@ -13,3 +13,32 @@ export const upsertElieMemory = async (userId, data) => {
     update: { ...data },
   });
 };
+
+
+
+export const updateWeakAreas = async (userId, weakTopics, accuracy) => {
+
+  const profile = await prisma.elieMemoryProfile.findUnique({
+    where: { userId }
+  });
+
+  if (!profile) return;
+
+  const mergedWeak = [...new Set([...profile.weakAreas, ...weakTopics])];
+
+  let emotionalState = "Neutral";
+
+  if (accuracy < 50) emotionalState = "Concerned";
+  else if (accuracy < 75) emotionalState = "Motivating";
+  else emotionalState = "Proud";
+
+  await prisma.elieMemoryProfile.update({
+    where: { userId },
+    data: {
+      weakAreas: mergedWeak,
+      emotionalState,
+      bondLevel: { increment: 1 }
+    }
+  });
+};
+

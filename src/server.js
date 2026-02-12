@@ -5,7 +5,10 @@ import { connectDB, disconnectDB } from './config/db.js';
 import authRoutes from "./routes/authRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
 import elieRoutes from "./routes/elieRoutes.js";
-import scanRoutes from "./routes/scanRoutes.js"
+import scanRoutes from "./routes/scanRoutes.js";
+import examRoutes from "./routes/examRoutes.js";
+import agentRoutes from "./routes/agentRoutes.js";
+import missionRoutes from "./routes/missionRoutes.js";
 import cors from "cors";
 
 
@@ -30,8 +33,11 @@ app.use("/auth", authRoutes);
 app.use("/api/quiz", quizRoutes);
 app.use("/api/elie", elieRoutes);
 app.use("/api/scan", scanRoutes);
+//app.use("/api/exam", examRoutes);
+app.use("/api/agent", agentRoutes);
+app.use("/api/mission", missionRoutes);
 
-
+// next work to add the database
 
 const PORT=process.env.PORT || 5001;
 app.listen(PORT,()=>{
