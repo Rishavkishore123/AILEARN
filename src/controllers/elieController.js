@@ -33,6 +33,7 @@
 
 // src/controllers/elie.controller.js
 import { chatWithElie } from "../services/eliechatServices.js";
+import { prisma } from "../config/db.js";
 
 export const chatController = async (req, res) => {
   try {
@@ -61,3 +62,24 @@ export const chatController = async (req, res) => {
   }
 };
 
+
+
+export const getChatHistory = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    const messages = await prisma.elieChatMessage.findMany({
+      where: { userId },
+      orderBy: { createdAt: "asc" },
+    });
+
+    return res.status(200).json({
+      success: true,
+      messages,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Failed to fetch chat history" });
+  }
+};
