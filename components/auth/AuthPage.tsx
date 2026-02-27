@@ -363,7 +363,7 @@ const AuthPage = ({ role, onAuthSuccess, onBack }) => {
                     {isStudent && !isSignUp && (
                         <>
                             <div className="mb-6 flex items-center gap-4 text-white/20"><div className="h-px bg-white/10 flex-1"></div><span className="text-xs uppercase">Or</span><div className="h-px bg-white/10 flex-1"></div></div>
-                            <button type="button" onClick={handleGoogleLogin} disabled={isLoading} className="w-full py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-100 transition-colors flex items-center justify-center gap-3 mb-6"><GoogleIcon /> {isLoading ? "Connecting..." : "Sign in with Google"}</button>
+                            <button type="button" onClick={handleGoogleLogin} disabled={isLoading} className="w-full py-3 bg-white text-black rounded-xl font-bold hover:bg-gray-100 transition-colors flex items-center justify-center gap-3 mb-6"><GoogleIcon /> {isLoading ? "Connecting..." : " Google"}</button>
                         </>
                     )}
 

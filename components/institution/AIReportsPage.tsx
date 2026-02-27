@@ -32,7 +32,7 @@ const AIReportsPage = () => {
         setIsLoading(true);
         setReport(null);
          try {
-            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+            const ai = new GoogleGenAI({ apiKey: process.env.API_KEY});
             // REAL DATA INJECTION
             const prompt = `
                 Analyze the following high-level institutional data to generate a strategic health report.

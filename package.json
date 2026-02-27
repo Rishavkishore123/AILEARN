@@ -1,4 +1,3 @@
-
 {
   "name": "lrnai-app",
   "private": true,
@@ -10,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/cli": "^8.0.1",
+    "@capacitor/core": "^8.0.1",
     "@emailjs/browser": "^3.12.1",
     "@google/genai": "^1.0.0",
     "firebase": "^10.8.0",

@@ -210,7 +210,7 @@ const AIStudyPlanPage = ({ userProfile, onBack, onStartQuiz, initialConfig, prog
             ROLE: Elite Academic Strategist. ALGORITHM: "Anti-Cramming Protocol".
             TASK: Generate a ${calculatedDuration}-day study blueprint for: "${analysisTopic}".
             ${paceInstruction}
-
+                
             CONSTRAINTS (MANDATORY):
             1.  **Schedule Only**: Generate the schedule.
             2.  **Daily Limit**: Stick strictly to the pace instruction. Do not assign more content than the pace allows.
@@ -294,7 +294,7 @@ const AIStudyPlanPage = ({ userProfile, onBack, onStartQuiz, initialConfig, prog
         setActiveDayData(detailedDay);
         setView('mission_day_view');
     };
-
+// Now I have to work from this 
     const startMissionTest = async () => {
         setLoadingMessage("GENERATING VALIDATION TEST...");
         setIsLoading(true);
