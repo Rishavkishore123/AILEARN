@@ -9,6 +9,7 @@ import scanRoutes from "./routes/scanRoutes.js";
 import examRoutes from "./routes/examRoutes.js";
 import agentRoutes from "./routes/agentRoutes.js";
 import missionRoutes from "./routes/missionRoutes.js";
+import superAdminRoutes from './routes/superAdminRoutes.js';
 import cors from "cors";
 
 
@@ -36,6 +37,9 @@ app.use("/api/scan", scanRoutes);
 //app.use("/api/exam", examRoutes);
 app.use("/api/agent", agentRoutes);
 app.use("/api/mission", missionRoutes);
+
+// now make the super-admin routes
+app.use("/api/super-admin", superAdminRoutes)
 
 
 // next work to add the database

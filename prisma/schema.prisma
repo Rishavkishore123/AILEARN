@@ -126,3 +126,48 @@ model MissionTestResult {
 
   @@index([userId])
 }
+
+//////////////////////////////////
+//// Role Based Access Started////
+/////////////////////////////////
+
+////////////
+////enum///
+//////////
+
+enum Role {
+  SUPER_ADMIN
+  INSTITUTION
+  TEACHER
+  STUDENT
+}
+
+////////////////////
+/////// User //////
+//////////////////
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+
+  institutionId String?
+  institution   Institution? @relation(fields: [institutionId], references: [id])
+}
+
+////////////////////
+/// Institution////
+//////////////////
+
+model Institution {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  users User[]
+}
